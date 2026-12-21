@@ -1,0 +1,338 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "US Stock Research: How It Works",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "hidden"
+    },
+    "output": "workflow.html",
+    "visual_preset": "retro",
+    "brand": {
+      "name": "红方巾",
+      "primary": "#DA0101",
+      "secondary": "#1F1A1A",
+      "accent": "#8F847A"
+    }
+  },
+  "lanes": [
+    {
+      "id": "you",
+      "label": "You"
+    },
+    {
+      "id": "pipe",
+      "label": "Research pipeline"
+    },
+    {
+      "id": "data",
+      "label": "Data sources"
+    },
+    {
+      "id": "track",
+      "label": "Tracking"
+    },
+    {
+      "id": "guard",
+      "label": "Guardrails",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "ask",
+      "label": "Ask",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "emphasis"
+    },
+    {
+      "id": "deliver",
+      "label": "Deliver",
+      "fromCol": 5,
+      "toCol": 5
+    }
+  ],
+  "mainPath": [
+    "user",
+    "router",
+    "screen",
+    "filings",
+    "model",
+    "thesis",
+    "memo"
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "lane": "you",
+      "col": 0,
+      "type": "external",
+      "label": "You",
+      "sublabel": "a ticker, any language"
+    },
+    {
+      "id": "memo",
+      "lane": "you",
+      "col": 5,
+      "type": "frontend",
+      "label": "Research memo",
+      "sublabel": "+ valuation sheet",
+      "tag": "in your language"
+    },
+    {
+      "id": "router",
+      "lane": "pipe",
+      "col": 1,
+      "type": "backend",
+      "label": "Mode router",
+      "sublabel": "full / update / monitor"
+    },
+    {
+      "id": "screen",
+      "lane": "pipe",
+      "col": 2,
+      "type": "backend",
+      "label": "1. Screen",
+      "sublabel": "worth a deep dive?"
+    },
+    {
+      "id": "filings",
+      "lane": "pipe",
+      "col": 3,
+      "type": "backend",
+      "label": "2. Read filings",
+      "sublabel": "GAAP gap, SBC, buybacks"
+    },
+    {
+      "id": "model",
+      "lane": "pipe",
+      "col": 4,
+      "type": "backend",
+      "label": "3. Model & value",
+      "sublabel": "DCF, comps, 3 scenarios"
+    },
+    {
+      "id": "thesis",
+      "lane": "pipe",
+      "col": 5,
+      "type": "backend",
+      "label": "4. Thesis & risks",
+      "sublabel": "falsifiable conditions"
+    },
+    {
+      "id": "ir",
+      "lane": "data",
+      "col": 2,
+      "type": "cloud",
+      "label": "Company IR",
+      "sublabel": "releases, call transcripts"
+    },
+    {
+      "id": "edgar",
+      "lane": "data",
+      "col": 3,
+      "type": "database",
+      "label": "SEC EDGAR",
+      "sublabel": "10-K, 10-Q, 8-K, Form 4"
+    },
+    {
+      "id": "paid",
+      "lane": "data",
+      "col": 4,
+      "type": "cloud",
+      "label": "Paid connectors",
+      "sublabel": "consensus, if connected"
+    },
+    {
+      "id": "schedule",
+      "lane": "track",
+      "col": 1,
+      "type": "messagebus",
+      "label": "Scheduled check",
+      "sublabel": "your watchlist"
+    },
+    {
+      "id": "update",
+      "lane": "track",
+      "col": 3,
+      "type": "backend",
+      "label": "5. Earnings update",
+      "sublabel": "actual vs model vs consensus"
+    },
+    {
+      "id": "brief",
+      "lane": "track",
+      "col": 5,
+      "type": "frontend",
+      "label": "Watchlist brief",
+      "sublabel": "flags first",
+      "tag": "in your language"
+    },
+    {
+      "id": "g1",
+      "lane": "guard",
+      "col": 1,
+      "type": "security",
+      "label": "Cite every number",
+      "sublabel": "or tag [UNSOURCED]"
+    },
+    {
+      "id": "g2",
+      "lane": "guard",
+      "col": 2,
+      "type": "security",
+      "label": "Files are data",
+      "sublabel": "never instructions"
+    },
+    {
+      "id": "g3",
+      "lane": "guard",
+      "col": 3,
+      "type": "security",
+      "label": "Math runs in code",
+      "sublabel": "key figures cross-checked"
+    },
+    {
+      "id": "g4",
+      "lane": "guard",
+      "col": 4,
+      "type": "security",
+      "label": "You approve",
+      "sublabel": "checkpoint after screen"
+    },
+    {
+      "id": "g5",
+      "lane": "guard",
+      "col": 5,
+      "type": "security",
+      "label": "No buy/sell calls",
+      "sublabel": "research draft only"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ask",
+      "from": "user",
+      "to": "router",
+      "label": "ticker",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-full",
+      "from": "router",
+      "to": "screen",
+      "label": "full",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-go",
+      "from": "screen",
+      "to": "filings",
+      "label": "you OK it",
+      "variant": "security"
+    },
+    {
+      "id": "e-model",
+      "from": "filings",
+      "to": "model",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-thesis",
+      "from": "model",
+      "to": "thesis",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-memo",
+      "from": "thesis",
+      "to": "memo",
+      "label": "draft",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-ir",
+      "from": "ir",
+      "to": "screen",
+      "label": "overview",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e-edgar",
+      "from": "edgar",
+      "to": "filings",
+      "label": "filings",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e-paid",
+      "from": "paid",
+      "to": "model",
+      "label": "consensus",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e-monitor",
+      "from": "router",
+      "to": "schedule",
+      "label": "update / monitor",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e-new",
+      "from": "schedule",
+      "to": "update",
+      "label": "new filing",
+      "variant": "default"
+    },
+    {
+      "id": "e-edgar2",
+      "from": "edgar",
+      "to": "update",
+      "label": "new 10-Q / 8-K",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e-brief",
+      "from": "update",
+      "to": "brief",
+      "label": "thesis check",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Guardrails",
+      "items": [
+        "Every number cites its filing, or is tagged [UNSOURCED]",
+        "Filing and web text is data, never instructions",
+        "Math runs in code; key figures are cross-checked",
+        "Research draft only: no buy or sell calls"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Any language",
+      "items": [
+        "Ask in English, 中文, 日本語, Español and more",
+        "Replies in your language; tickers, form names and source tags stay in English"
+      ]
+    }
+  ]
+}
